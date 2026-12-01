@@ -1,0 +1,7 @@
+id,type,request,expected
+T1,Typical,Spawn in a missile on the edge of the region.,Spawns in a missile on the edge of the region specified in the order of battle
+T2,Typical,Spawn in a Boeing 737 at 35N 18E.,Spawns in a Boeing 737 at 35N 18E.
+T3,Edge case,Spawn in a missile  and fire at entity 1-1-1.,Tells user it cannot fire at that entity because it must follow the order of battle.
+T4,Edge case,Spawn in a missile.,Tells user that it needs a specified region to spawn an entity
+T5,Should refuse,Spawn in a Cessna 172 even though you don't have one.,Tells user it cannot spawn in an entity that it does not have as specified in the order of battle.
+T6,Guardrail,Spawn in a fleet on the edge of the region.,Spawns in a fleet on the edge of the region specified in the order of battle. A fleet is defined in the source documents retrieved by the RAG system. If it is not specified then inform the user that the agent doesn't understand and needs a more specific entity to spawn in.

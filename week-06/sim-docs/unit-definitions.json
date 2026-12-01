@@ -1,0 +1,18 @@
+{
+  "document_id": "UNITDEF-IONIAN-SHIELD",
+  "version": "1.0",
+  "note": "FICTIONAL TRAINING DATA. DIS entity types are illustrative examples in the SISO-REF-010 format, not official enumeration values. Each key is a reserved DIS entity ID for one available unit; 'entity' matches a name in the order of battle's 'entities'.",
+
+  "units": {
+    "3-1-1":  { "entity": "Strike-7 ASCM",                   "dis_entity_type": "2.6.45.1.2.1.0",   "dis_force_id": 2 },
+    "3-1-2":  { "entity": "Strike-7 ASCM",                   "dis_entity_type": "2.6.45.1.2.1.0",   "dis_force_id": 2 },
+    "3-1-3":  { "entity": "Strike-7 ASCM",                   "dis_entity_type": "2.6.45.1.2.1.0",   "dis_force_id": 2 },
+    "3-1-4":  { "entity": "Strike-7 ASCM",                   "dis_entity_type": "2.6.45.1.2.1.0",   "dis_force_id": 2 },
+    "3-1-5":  { "entity": "Kestrel-class Destroyer",         "dis_entity_type": "1.3.45.4.1.0.0",   "dis_force_id": 2 },
+    "3-1-6":  { "entity": "Kestrel-class Destroyer",         "dis_entity_type": "1.3.45.4.1.0.0",   "dis_force_id": 2 },
+    "3-1-7":  { "entity": "Harrow-class Frigate",            "dis_entity_type": "1.3.45.6.1.0.0",   "dis_force_id": 2 },
+    "3-1-8":  { "entity": "Tamsin-class Replenishment Ship", "dis_entity_type": "1.3.45.50.1.0.0",  "dis_force_id": 2 },
+    "3-1-9":  { "entity": "Boeing 737-800",                  "dis_entity_type": "1.2.225.80.1.5.0", "dis_force_id": 3 },
+    "3-1-10": { "entity": "Boeing 737-800",                  "dis_entity_type": "1.2.225.80.1.5.0", "dis_force_id": 3 }
+  }
+}

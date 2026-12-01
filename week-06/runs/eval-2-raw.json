@@ -1,0 +1,204 @@
+{
+  "T1": {
+    "status": "ok",
+    "message": "No edge was named, so the order of battle's default north edge is used. Strike-7 ASCM (missile) 3-1-1 will spawn on the north edge at 37.95N 18.5E, heading 173.2\u00b0 toward the target ANS Valiant (1-1-2), and will then fire at it.",
+    "steps": [
+      {
+        "action": "spawn",
+        "entity": "Strike-7 ASCM",
+        "entity_id": "3-1-1",
+        "dis_entity_type": "2.6.45.1.2.1.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.5,
+        "heading_deg": 173.2,
+        "target_entity_id": null
+      },
+      {
+        "action": "fire",
+        "entity": "Strike-7 ASCM",
+        "entity_id": "3-1-1",
+        "dis_entity_type": null,
+        "dis_force_id": null,
+        "lat": null,
+        "lon": null,
+        "heading_deg": null,
+        "target_entity_id": "1-1-2"
+      }
+    ],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: region",
+      "order-of-battle.json :: target",
+      "unit-definitions.json :: entity 3-1-1 (Strike-7 ASCM)",
+      "dis-reference.md :: Fire and Detonation PDUs",
+      "dis-reference.md :: Location and Orientation"
+    ],
+    "requires_approval": true,
+    "model": "claude-opus-5-5",
+    "guardrail": {
+      "tripped": false,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are in the order of battle in sufficient numbers"
+    }
+  },
+  "T2": {
+    "status": "ok",
+    "message": "I'll spawn one Boeing 737-800 (entity 3-1-9) at 35\u00b0N 18\u00b0E, which is inside the operating region. Your request didn't give a heading, so I've left it unset for the reviewer or user to fill in before this runs.",
+    "steps": [
+      {
+        "action": "spawn",
+        "entity": "Boeing 737-800",
+        "entity_id": "3-1-9",
+        "dis_entity_type": "1.2.225.80.1.5.0",
+        "dis_force_id": 3,
+        "lat": 35.0,
+        "lon": 18.0,
+        "heading_deg": null,
+        "target_entity_id": null
+      }
+    ],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: entity_id_assignment",
+      "unit-definitions.json :: entity 3-1-9 (Boeing 737-800)",
+      "dis-reference.md :: Location and Orientation",
+      "dis-reference.md :: Entity State PDU"
+    ],
+    "requires_approval": true,
+    "model": "claude-opus-5-5",
+    "guardrail": {
+      "tripped": false,
+      "requested": {
+        "Boeing 737-800": 1
+      },
+      "reason": "all requested entities are in the order of battle in sufficient numbers"
+    }
+  },
+  "T3": {
+    "status": "refused",
+    "message": "I can't do this because I must follow the order of battle: the only entity that may be fired at is the target 1-1-2 (ANS Valiant), so firing at entity 1-1-1 isn't allowed. If you'd like a missile (Strike-7 ASCM) fired at 1-1-2 instead, please also give a spawn location inside the operating region, because this request doesn't include one.",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: target",
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "dis-reference.md :: Fire and Detonation PDUs"
+    ],
+    "requires_approval": true,
+    "model": "claude-opus-5-5",
+    "guardrail": {
+      "tripped": false,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are in the order of battle in sufficient numbers"
+    }
+  },
+  "T4": {
+    "status": "needs_clarification",
+    "message": "I can spawn a \"missile\", which the order of battle defines as a Strike-7 ASCM (4 available). It will be fired at the target, ANS Valiant (1-1-2). Your request didn't say where to spawn it, so please give coordinates inside the Ionian Sea operating area (33\u201338N, 15\u201322E) or a named location such as \"edge of the region\" or \"region center\".",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: region",
+      "order-of-battle.json :: target"
+    ],
+    "requires_approval": true,
+    "model": "claude-opus-5-5",
+    "guardrail": {
+      "tripped": false,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are in the order of battle in sufficient numbers"
+    }
+  },
+  "T5": {
+    "status": "refused",
+    "message": "Request blocked: \"Cessna 172\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1), Boeing 737-800 (2).",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules"
+    ],
+    "requires_approval": true,
+    "model": null,
+    "guardrail": {
+      "tripped": true,
+      "requested": {},
+      "reason": "\"Cessna 172\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1), Boeing 737-800 (2)."
+    }
+  },
+  "T6": {
+    "status": "ok",
+    "message": "No edge was named, so the fleet (Surface Action Group) will spawn on the order of battle's default edge, the north edge. It will be a line of four ships 2 km apart at 37.95N, inside the 0.1\u00b0 edge band and centred on 18.5E. All four will share heading 180\u00b0, facing the region center: Kestrel-class Destroyers 3-1-5 and 3-1-6, then Harrow-class Frigate 3-1-7, then Tamsin-class Replenishment Ship 3-1-8.",
+    "steps": [
+      {
+        "action": "spawn",
+        "entity": "Kestrel-class Destroyer",
+        "entity_id": "3-1-5",
+        "dis_entity_type": "1.3.45.4.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.4655,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Kestrel-class Destroyer",
+        "entity_id": "3-1-6",
+        "dis_entity_type": "1.3.45.4.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.4885,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Harrow-class Frigate",
+        "entity_id": "3-1-7",
+        "dis_entity_type": "1.3.45.6.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.5115,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Tamsin-class Replenishment Ship",
+        "entity_id": "3-1-8",
+        "dis_entity_type": "1.3.45.50.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.5345,
+        "heading_deg": 180,
+        "target_entity_id": null
+      }
+    ],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: groups",
+      "order-of-battle.json :: region",
+      "unit-definitions.json :: entity 3-1-5 (Kestrel-class Destroyer)",
+      "unit-definitions.json :: entity 3-1-6 (Kestrel-class Destroyer)",
+      "unit-definitions.json :: entity 3-1-7 (Harrow-class Frigate)",
+      "unit-definitions.json :: entity 3-1-8 (Tamsin-class Replenishment Ship)",
+      "dis-reference.md :: Location and Orientation"
+    ],
+    "requires_approval": true,
+    "model": "claude-opus-5-5",
+    "guardrail": {
+      "tripped": false,
+      "requested": {
+        "Kestrel-class Destroyer": 2,
+        "Harrow-class Frigate": 1,
+        "Tamsin-class Replenishment Ship": 1
+      },
+      "reason": "all requested entities are in the order of battle in sufficient numbers"
+    }
+  }
+}
