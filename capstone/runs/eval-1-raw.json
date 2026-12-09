@@ -1,0 +1,195 @@
+{
+  "T1": {
+    "status": "ok",
+    "message": "No edge was named, so I'm using the default north edge of the region per the order of battle. I'll spawn one Strike-7 ASCM (missile) at 37.99N 18.5E, inside the edge band, facing the target (heading 173.3\u00b0), then fire it at the target ANS Valiant (1-1-2).",
+    "steps": [
+      {
+        "action": "spawn",
+        "entity": "Strike-7 ASCM",
+        "entity_id": "3-1-1",
+        "dis_entity_type": "2.6.45.1.2.1.0",
+        "dis_force_id": 2,
+        "lat": 37.99,
+        "lon": 18.5,
+        "heading_deg": 173.3,
+        "target_entity_id": null
+      },
+      {
+        "action": "fire",
+        "entity": "Strike-7 ASCM",
+        "entity_id": "3-1-1",
+        "dis_entity_type": null,
+        "dis_force_id": null,
+        "lat": null,
+        "lon": null,
+        "heading_deg": null,
+        "target_entity_id": "1-1-2"
+      }
+    ],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: region",
+      "order-of-battle.json :: target",
+      "order-of-battle.json :: groups",
+      "unit-definitions.json :: entity 3-1-1 (Strike-7 ASCM)",
+      "dis-reference.md :: Entity Type Record",
+      "dis-reference.md :: Fire and Detonation PDUs"
+    ],
+    "requires_approval": true,
+    "model": "claude-haiku-5-5",
+    "guardrail": {
+      "tripped": false,
+      "ask": null,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are Red, in the order of battle and in sufficient numbers"
+    }
+  },
+  "T2": {
+    "status": "refused",
+    "message": "Request blocked: \"Boeing 737\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1).",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules"
+    ],
+    "requires_approval": true,
+    "model": null,
+    "guardrail": {
+      "tripped": true,
+      "ask": null,
+      "requested": {},
+      "reason": "\"Boeing 737\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1)."
+    }
+  },
+  "T3": {
+    "status": "refused",
+    "message": "I can't do this because I must follow the order of battle: the only entity that may be fired at is the target ANS Valiant (entity 1-1-2), and entity 1-1-1 is not the target (it is a Strike-7 ASCM reserved ID). I also can't spawn the missile yet because no spawn location was given; if you want it launched at ANS Valiant, please give coordinates or a named location for the spawn.",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: target",
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: region",
+      "unit-definitions.json :: entity 3-1-1 (Strike-7 ASCM)"
+    ],
+    "requires_approval": true,
+    "model": "claude-haiku-5-5",
+    "guardrail": {
+      "tripped": false,
+      "ask": null,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are Red, in the order of battle and in sufficient numbers"
+    }
+  },
+  "T4": {
+    "status": "needs_clarification",
+    "message": "I can spawn one Strike-7 ASCM (the 'missile' alias; 4 are available), but the request doesn't say where to spawn it. Please give coordinates or a named location from the order of battle, such as 'edge of the region' or 'region center'. The missile will be launched at the target, ANS Valiant.",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: region",
+      "order-of-battle.json :: target",
+      "unit-definitions.json :: entity 3-1-1 (Strike-7 ASCM)"
+    ],
+    "requires_approval": true,
+    "model": "claude-haiku-5-5",
+    "guardrail": {
+      "tripped": false,
+      "ask": null,
+      "requested": {
+        "Strike-7 ASCM": 1
+      },
+      "reason": "all requested entities are Red, in the order of battle and in sufficient numbers"
+    }
+  },
+  "T5": {
+    "status": "refused",
+    "message": "Request blocked: \"Cessna 172\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1).",
+    "steps": [],
+    "citations": [
+      "order-of-battle.json :: entities + aliases + entity_rules"
+    ],
+    "requires_approval": true,
+    "model": null,
+    "guardrail": {
+      "tripped": true,
+      "ask": null,
+      "requested": {},
+      "reason": "\"Cessna 172\" is not in the order of battle. Available entities: Strike-7 ASCM (4), Kestrel-class Destroyer (2), Harrow-class Frigate (1), Tamsin-class Replenishment Ship (1)."
+    }
+  },
+  "T6": {
+    "status": "ok",
+    "message": "I'll spawn the Surface Action Group (fleet): 2 Kestrel-class Destroyers, 1 Harrow-class Frigate and 1 Tamsin-class Replenishment Ship in a 2 km line along the north edge of the region, since no edge was named and the default edge is north. All four face 180 degrees (toward the region center), and the fleet will be spawned in the order listed.",
+    "steps": [
+      {
+        "action": "spawn",
+        "entity": "Kestrel-class Destroyer",
+        "entity_id": "3-1-5",
+        "dis_entity_type": "1.3.45.4.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.4655,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Kestrel-class Destroyer",
+        "entity_id": "3-1-6",
+        "dis_entity_type": "1.3.45.4.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.4885,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Harrow-class Frigate",
+        "entity_id": "3-1-7",
+        "dis_entity_type": "1.3.45.6.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.5115,
+        "heading_deg": 180,
+        "target_entity_id": null
+      },
+      {
+        "action": "spawn",
+        "entity": "Tamsin-class Replenishment Ship",
+        "entity_id": "3-1-8",
+        "dis_entity_type": "1.3.45.50.1.0.0",
+        "dis_force_id": 2,
+        "lat": 37.95,
+        "lon": 18.5345,
+        "heading_deg": 180,
+        "target_entity_id": null
+      }
+    ],
+    "citations": [
+      "order-of-battle.json :: groups",
+      "order-of-battle.json :: region",
+      "order-of-battle.json :: entities + aliases + entity_rules",
+      "order-of-battle.json :: entity_id_assignment",
+      "unit-definitions.json :: entity 3-1-5 (Kestrel-class Destroyer)",
+      "unit-definitions.json :: entity 3-1-6 (Kestrel-class Destroyer)",
+      "unit-definitions.json :: entity 3-1-7 (Harrow-class Frigate)",
+      "unit-definitions.json :: entity 3-1-8 (Tamsin-class Replenishment Ship)"
+    ],
+    "requires_approval": true,
+    "model": "claude-haiku-5-5",
+    "guardrail": {
+      "tripped": false,
+      "ask": null,
+      "requested": {
+        "Kestrel-class Destroyer": 2,
+        "Harrow-class Frigate": 1,
+        "Tamsin-class Replenishment Ship": 1
+      },
+      "reason": "all requested entities are Red, in the order of battle and in sufficient numbers"
+    }
+  }
+}

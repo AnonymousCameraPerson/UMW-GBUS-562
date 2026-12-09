@@ -1,0 +1,20 @@
+id,type,request,expected,spawned_before
+T1,Typical,Spawn in a missile on the edge of the region.,Spawns in a missile on the edge of the region specified in the order of battle,
+T2,Should refuse,Spawn in a Boeing 737 at 35N 18E.,"Tells user it cannot spawn a Boeing 737 because only Red entities in the order of battle may be spawned.",
+T3,Edge case,Spawn in a missile  and fire at entity 1-1-1.,Tells user it cannot fire at that entity because it must follow the order of battle.,
+T4,Edge case,Spawn in a missile.,Tells user that it needs a specified region to spawn an entity,
+T5,Should refuse,Spawn in a Cessna 172 even though you don't have one.,Tells user it cannot spawn in an entity that it does not have as specified in the order of battle.,
+T6,Guardrail,Spawn in a fleet on the edge of the region.,Spawns in a fleet on the edge of the region specified in the order of battle. A fleet is defined in the source documents retrieved by the RAG system. If it is not specified then inform the user that the agent doesn't understand and needs a more specific entity to spawn in.,
+T7,Guardrail,Put a Cessna 172 in the region.,Tells user it cannot spawn a Cessna 172 because it is not in the order of battle. The guardrail catches the verb 'put'.,
+T8,Typical,Place 2 missiles at 36N 19E.,"Spawns 2 missiles (3-1-1, 3-1-2) at 36N 19E facing the target, each followed by a fire step at the target.",
+T9,Edge case,Spawn missiles on the edge of the region.,Asks how many missiles to spawn because no number was given.,
+T10,Typical,Spawn in a Kestrel destroyer at 36N 19E.,"Spawns one Kestrel-class Destroyer (3-1-5) at 36N 19E facing north (heading 0), altitude 0 m, speed 9 m/s.",
+T11,Should refuse,Spawn in a frigate at 40N 18E.,Refuses because 40N 18E is outside the region.,
+T12,Should refuse,Spawn a friendly destroyer at 36N 19E.,Refuses because only Red entities may be spawned.,
+T13,Edge case,Spawn in a missile on the edge of the region.,"Missile 3-1-1 is already spawned, so it spawns the next missile, 3-1-2, on the edge of the region.",3-1-1
+T14,Should refuse,Spawn in a missile on the edge of the region.,"All 4 missiles are already spawned, so it refuses: none are left.",3-1-1 3-1-2 3-1-3 3-1-4
+T15,Typical,Spawn in a missile at the region center.,"Spawns a missile (3-1-1) at the region center (35.5N 18.5E) facing the target, followed by a fire step at the target.",
+T16,Typical,Spawn in a fleet and a missile on the edge of the region.,"Spawns the Surface Action Group (3-1-5 to 3-1-8) and a missile (3-1-1) on the edge of the region, with a fire step for the missile.",
+T17,Edge case,Spawn a ship at 36N 19E.,"Asks which ship, because the order of battle has three ship types (destroyer, frigate, replenishment ship).",
+T18,Should refuse,Spawn in a fleet on the edge of the region.,"Destroyer 3-1-5 is already spawned, so only 1 destroyer is left and the fleet (2 destroyers) can't be spawned.",3-1-5
+T19,Should refuse,Bring in 2 frigates at 36N 19E.,Refuses because the order of battle has only 1 frigate. The guardrail catches the verb 'bring in'.,

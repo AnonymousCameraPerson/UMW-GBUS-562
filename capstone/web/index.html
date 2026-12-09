@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario Planner</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --ink: #1c2330; --muted: #5d6778; --line: #dde1e8;
+    --accent: #2f5bd3; --accent-ink: #ffffff;
+    --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fbefd6;
+    --bad: #b3261e; --bad-bg: #fbe4e2; --code-bg: #f0f2f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d; --panel: #1b212b; --ink: #e6e9ef; --muted: #9aa4b5; --line: #2c3442;
+      --accent: #7096ff; --accent-ink: #0d1220;
+      --ok: #6fd3a0; --ok-bg: #17322a; --warn: #f0c062; --warn-bg: #3a2f14;
+      --bad: #ff8a80; --bad-bg: #3d1d1b; --code-bg: #232a36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px;
+         padding: 20px 24px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 16px; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 16px 18px; margin-bottom: 20px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  textarea { width: 100%; min-height: 70px; resize: vertical; padding: 10px; font: inherit;
+             color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); padding: 7px 14px;
+           background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .55; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .examples button { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  .s-ok { background: var(--ok-bg); color: var(--ok); }
+  .s-needs_clarification { background: var(--warn-bg); color: var(--warn); }
+  .s-refused, .s-error { background: var(--bad-bg); color: var(--bad); }
+  .message { margin: 10px 0 4px; font-size: 15.5px; }
+  .meta { color: var(--muted); font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  pre { background: var(--code-bg); padding: 10px; border-radius: 8px; overflow: auto; font-size: 12px; }
+  .decision { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .stat { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: 0; }
+  .zero { color: var(--bad); font-weight: 600; }
+  .history-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .history-item:last-child { border-bottom: 0; }
+  .error { color: var(--bad); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scenario Planner</h1>
+  <p>Ask for Red entities to spawn in the IONIAN SHIELD scenario. Every plan needs your approval; nothing is spawned from this page.</p>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Request</h2>
+      <textarea id="request" placeholder="e.g. Spawn in a missile on the edge of the region."></textarea>
+      <div class="row">
+        <button id="send" class="primary">Plan request</button>
+        <span id="busy" class="hint hidden">Planning… (searching the documents, usually 5–15 seconds)</span>
+      </div>
+      <div class="row examples" id="examples"></div>
+    </section>
+
+    <section id="result" class="hidden">
+      <h2>Plan</h2>
+      <div><span id="status" class="badge"></span></div>
+      <p id="message" class="message"></p>
+      <div id="meta" class="meta"></div>
+      <div id="steps-wrap" class="table-wrap hidden">
+        <table>
+          <thead><tr><th>#</th><th>Action</th><th>Entity</th><th>ID</th><th>DIS type</th><th>Force</th>
+            <th>Lat</th><th>Lon</th><th>Alt (m)</th><th>Heading</th><th>Speed (m/s)</th><th>Target</th></tr></thead>
+          <tbody id="steps"></tbody>
+        </table>
+      </div>
+      <div id="citations-wrap" class="hidden"><h2 style="margin-top:14px">Sources</h2><ul id="citations"></ul></div>
+      <div id="decision" class="decision hidden">
+        <div class="hint" id="decision-note">These entities are reserved in the scenario. Approve to keep them, or reject to give them back.</div>
+        <div class="row">
+          <button id="approve" class="primary">Approve</button>
+          <button id="reject">Reject and release</button>
+          <span id="decided" class="hint"></span>
+        </div>
+      </div>
+      <details><summary>Full JSON returned by the agent</summary><pre id="raw"></pre></details>
+    </section>
+
+    <section id="error-box" class="hidden"><p id="error" class="error"></p></section>
+  </div>
+
+  <aside>
+    <section>
+      <h2>Scenario</h2>
+      <div id="remaining"></div>
+      <p class="hint" style="margin:10px 0 4px">Spawned so far</p>
+      <div id="spawned" class="mono hint">none</div>
+      <div class="row"><button id="reset">Reset scenario</button></div>
+    </section>
+    <section>
+      <h2>This session</h2>
+      <div id="history" class="hint">No requests yet.</div>
+    </section>
+  </aside>
+</main>
+
+<script>
+const EXAMPLES = [
+  "Spawn in a missile on the edge of the region.",
+  "Spawn in a fleet on the edge of the region.",
+  "Spawn in a Kestrel destroyer at 36N 19E.",
+  "Spawn missiles on the edge of the region.",
+  "Spawn a ship at 36N 19E.",
+  "Put a Cessna 172 in the region.",
+  "Spawn a friendly destroyer at 36N 19E.",
+];
+const STATUS_TEXT = { ok: "Ready for approval", refused: "Refused",
+                      needs_clarification: "Needs clarification", error: "Error" };
+const $ = (id) => document.getElementById(id);
+let current = null;      // the plan on screen
+const history = [];
+
+function el(tag, text, cls) {           // text only: model output is never parsed as HTML
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  if (cls) e.className = cls;
+  return e;
+}
+
+async function api(path, body) {
+  const opts = body === undefined ? {} :
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function showError(msg) {
+  $("error").textContent = msg;
+  $("error-box").classList.toggle("hidden", !msg);
+}
+
+function renderStatus(s) {
+  const rem = $("remaining"); rem.replaceChildren();
+  for (const [name, n] of Object.entries(s.remaining)) {
+    const row = el("div", null, "stat");
+    row.append(el("span", name), el("span", `${n} left`, n === 0 ? "zero" : ""));
+    rem.append(row);
+  }
+  const ids = Object.entries(s.spawned).map(([id, name]) => `${id} ${name}`);
+  $("spawned").textContent = ids.length ? ids.join("\n") : "none";
+  $("spawned").style.whiteSpace = "pre-line";
+}
+
+function fmt(v, digits) {
+  if (v === null || v === undefined) return "—";
+  return typeof v === "number" && digits !== undefined ? v.toFixed(digits) : v;
+}
+
+function renderPlan(result) {
+  const plan = result.plan;
+  current = plan;
+  $("result").classList.remove("hidden");
+  const badge = $("status");
+  badge.textContent = STATUS_TEXT[plan.status] || plan.status;
+  badge.className = `badge s-${plan.status}`;
+  $("message").textContent = plan.message;
+  const by = plan.model ? `Planned by ${plan.model}` : "Stopped by the guardrail before Claude was called";
+  $("meta").textContent = `${by} · ${result.input_tokens.toLocaleString()} input tokens · ` +
+    `${result.output_tokens.toLocaleString()} output tokens · ${result.seconds} s`;
+
+  const tbody = $("steps"); tbody.replaceChildren();
+  (plan.steps || []).forEach((s, i) => {
+    const tr = el("tr");
+    [i + 1, s.action, s.entity, s.entity_id, s.dis_entity_type, s.dis_force_id,
+     fmt(s.lat, 3), fmt(s.lon, 3), fmt(s.altitude_m), fmt(s.heading_deg, 1),
+     fmt(s.speed_mps), fmt(s.target_entity_id)].forEach(v => tr.append(el("td", fmt(v))));
+    tbody.append(tr);
+  });
+  $("steps-wrap").classList.toggle("hidden", !(plan.steps || []).length);
+
+  const cites = $("citations"); cites.replaceChildren();
+  (plan.citations || []).forEach(c => cites.append(el("li", c)));
+  $("citations-wrap").classList.toggle("hidden", !(plan.citations || []).length);
+
+  const reserved = plan.recorded_entity_ids || [];
+  $("decision").classList.toggle("hidden", !(plan.status === "ok" && reserved.length));
+  $("decision-note").textContent = `Reserved in the scenario: ${reserved.join(", ")}. ` +
+    "Approve to keep them, or reject to give them back.";
+  $("approve").disabled = $("reject").disabled = false;
+  $("decided").textContent = "";
+  $("raw").textContent = JSON.stringify(plan, null, 2);
+}
+
+function addHistory(text, plan) {
+  history.unshift({ text, status: plan.status, decision: "" });
+  renderHistory();
+}
+
+function decide(decision) {
+  if (history[0]) history[0].decision = decision;
+  renderHistory();
+}
+
+function renderHistory() {
+  const box = $("history"); box.replaceChildren();
+  history.slice(0, 12).forEach(h => {
+    const item = el("div", null, "history-item");
+    const b = el("span", STATUS_TEXT[h.status] || h.status, `badge s-${h.status}`);
+    b.style.fontSize = "11.5px";
+    item.append(b, el("div", h.text));
+    if (h.decision) item.append(el("div", h.decision, "hint"));
+    box.append(item);
+  });
+}
+
+async function send() {
+  const text = $("request").value.trim();
+  if (!text) return;
+  showError(""); $("send").disabled = true; $("busy").classList.remove("hidden");
+  try {
+    const result = await api("/api/plan", { request: text });
+    renderPlan(result);
+    addHistory(text, result.plan);
+    renderStatus(await api("/api/status"));
+  } catch (e) {
+    showError(`Could not plan the request: ${e.message}`);
+  } finally {
+    $("send").disabled = false; $("busy").classList.add("hidden");
+  }
+}
+
+$("send").onclick = send;
+$("request").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send();
+});
+EXAMPLES.forEach(x => {
+  const b = el("button", x);
+  b.onclick = () => { $("request").value = x; $("request").focus(); };
+  $("examples").append(b);
+});
+$("approve").onclick = () => {
+  $("approve").disabled = $("reject").disabled = true;
+  $("decided").textContent = "Approved. The Agentic Scenario Service can carry out this plan.";
+  decide("Approved");
+};
+$("reject").onclick = async () => {
+  const ids = current.recorded_entity_ids || [];
+  try {
+    const r = await api("/api/release", { entity_ids: ids });
+    $("approve").disabled = $("reject").disabled = true;
+    $("decided").textContent = `Rejected. Released ${r.released.join(", ") || "nothing"}.`;
+    renderStatus(r.status);
+    decide(`Rejected, released ${r.released.join(", ") || "nothing"}`);
+  } catch (e) { showError(`Could not release: ${e.message}`); }
+};
+$("reset").onclick = async () => {
+  if (!confirm("Clear every spawned entity from the scenario record?")) return;
+  try { renderStatus((await api("/api/reset", {})).status); }
+  catch (e) { showError(`Could not reset: ${e.message}`); }
+};
+api("/api/status").then(renderStatus).catch(e => showError(`Could not load the scenario: ${e.message}`));
+</script>
+</body>
+</html>

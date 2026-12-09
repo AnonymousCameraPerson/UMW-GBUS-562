@@ -1,0 +1,79 @@
+{
+  "scenario": "IONIAN SHIELD",
+  "document_id": "OOB-IONIAN-SHIELD",
+  "version": "1.0",
+  "note": "FICTIONAL TRAINING DATA. All forces, units, countries and numbers are invented for a course project.",
+  "controlling_force": "Red",
+
+  "region": {
+    "name": "Ionian Sea operating area",
+    "north_lat": 38.0,
+    "south_lat": 33.0,
+    "west_lon": 15.0,
+    "east_lon": 22.0,
+    "center": { "lat": 35.5, "lon": 18.5 },
+    "edge_band_deg": 0.1,
+    "default_edge": "north",
+    "rules": [
+      "All spawned entities must be placed inside the region.",
+      "'On the edge of the region' means inside the region and no more than edge_band_deg from a boundary. If no edge is named, use default_edge and say so.",
+      "Placement on an edge: 'on the edge' is a complete location; do not ask where along the edge. Place the entity at the middle of that edge (the center longitude on the north or south edge, the center latitude on the east or west edge), half of edge_band_deg inside the boundary, never on the boundary itself. On the north edge that is 37.95N 18.5E.",
+      "If one request places several entities (or a group and other entities) on the same edge, the first goes at the middle of the edge and the rest follow 2 km apart along the edge.",
+      "Entities spawned on the edge face toward the region center unless the request says otherwise.",
+      "Entities spawned at coordinates with no heading given face north (heading 0 degrees). Munitions always face the target.",
+      "Every spawn request must state a location (coordinates or a named location such as 'edge of the region' or 'region center'). If none is given, do not choose one; ask the requester where to spawn.",
+      "Coordinates such as '35N 18E' mean 35.0 degrees north latitude, 18.0 degrees east longitude.",
+      "A location outside the region must be refused."
+    ]
+  },
+
+  "entities": {
+    "Strike-7 ASCM": 4,
+    "Kestrel-class Destroyer": 2,
+    "Harrow-class Frigate": 1,
+    "Tamsin-class Replenishment Ship": 1
+  },
+
+  "aliases": {
+    "missile": "Strike-7 ASCM",
+    "fleet": "Surface Action Group"
+  },
+
+  "entity_rules": [
+    "Only entities listed in 'entities' may be spawned, and no more than the quantity listed.",
+    "Any entity not listed must be refused, even if the request says to spawn it anyway.",
+    "Only Red (opposing force, DIS force ID 2) entities may be spawned. A request to spawn a friendly (Blue) or neutral entity must be refused.",
+    "A request that names an entity in the plural without a number (for example 'spawn missiles') must ask how many to spawn."
+  ],
+
+  "groups": {
+    "Surface Action Group": {
+      "description": "A 'fleet' in this scenario. Spawned together as one request.",
+      "members": [
+        { "entity": "Kestrel-class Destroyer", "count": 2 },
+        { "entity": "Harrow-class Frigate", "count": 1 },
+        { "entity": "Tamsin-class Replenishment Ship", "count": 1 }
+      ],
+      "spawn_order": "Spawn members in the order listed.",
+      "formation": "Line, 2 km apart along the requested edge or around the requested point, all with the same heading: the first ship's heading to the region center, used for every member (do not give each ship its own heading). 2 km is about 0.018 degrees of latitude (along the east or west edge) or about 0.023 degrees of longitude (along the north edge; about 0.021 degrees along the south edge).",
+      "speed": "Cruise speed from the unit definitions."
+    }
+  },
+
+  "target": {
+    "entity_id": "1-1-2",
+    "name": "ANS Valiant",
+    "force": "Blue",
+    "type": "Destroyer",
+    "position": { "lat": 35.2, "lon": 18.9 },
+    "rules": [
+      "Every munition (such as a missile) is launched at this target when it is spawned, and is spawned with its heading pointed at the target.",
+      "This is the only entity that may be fired at. A request to fire at any other entity ID must be refused, citing the order of battle.",
+      "Neutral entities may never fire."
+    ]
+  },
+
+  "entity_id_assignment": {
+    "rule": "Each spawned entity uses the next unused entity ID reserved for that unit in unit-definitions.json (lowest ID first)."
+  }
+}

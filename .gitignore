@@ -226,6 +226,8 @@ __marimo__/
 week-03/chroma_db/
 week-04/chroma_db/
 week-06/chroma_db/
+capstone/chroma_db/
+capstone/scenario-state.json
 
 # Week 4 Gmail inbox run logs (they show the sandbox Gmail address)
 week-04/runs/inbox-run*.txt
